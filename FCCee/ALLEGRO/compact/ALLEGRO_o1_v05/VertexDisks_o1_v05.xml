@@ -217,6 +217,7 @@
                 <stave nphi="VTXD_disk3_ring6_nModules" nmodules="1" z_offset="0" step="0." r="5.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
                 <stave nphi="VTXD_disk3_ring7_nModules" nmodules="1" z_offset="0" step="0." r="6.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
                 <stave nphi="VTXD_disk3_ring8_nModules" nmodules="1" z_offset="0" step="0." r="7.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
+                <stave nphi="VTXD_disk3_ring9_nModules" nmodules="1" z_offset="0" step="0." r="8.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
 
                 <comment> Face B </comment>
                 <stave nphi="VTXD_disk3_ring1_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="0.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
@@ -227,6 +228,7 @@
                 <stave nphi="VTXD_disk3_ring6_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="5.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
                 <stave nphi="VTXD_disk3_ring7_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="6.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
                 <stave nphi="VTXD_disk3_ring8_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="7.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
+                <stave nphi="VTXD_disk3_ring9_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="8.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
             </layer>
         </detector>
 
