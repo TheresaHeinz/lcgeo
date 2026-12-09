@@ -11,6 +11,11 @@
 
   <define>
     <constant name="world_side" value="6100*mm"/>
+    <constant name="size_x" value="60*mm"/>       
+    <constant name="size_y" value="12*mm"/>         
+    <constant name="size_z" value="50*mm"/>   
+    <constant name="env_safety" value="0.1*mm"/>
+
     <constant name="CrossingAngle" value="0.030*rad"/>  
 
     <comment> Silicon wrapper disk has a maximum of 22 layers, so 5 bits for the layers. Silicon wrapper barrel has a maximum of 81 staves * 31 'modules' (each a tile of 8 sensors) per stave = 2551 modules, so 12 bits for modules. Curved inner vertex has a maximum of 60 pixel matrices per module * number of segments to make straight surfaces (default: 4), so 8 bits.   </comment>
@@ -68,16 +73,67 @@
     <constant name="TopFillerShieldWidth"  value="8*mm"/>
     <constant name="BeamPipe_end" value="12500*mm"/>
 
+    <!-- MDI -->
+    <constant name="CompSol_min_z" value="1230*mm"/>
+
+    <constant name="LumiCal_max_z" value="1186.5*mm" />
+    <constant name="LumiCal_min_z" value="1074*mm"/>
+    
+    <constant name="LumiCal_dz" value="(LumiCal_max_z-LumiCal_min_z)/2.0"/>
+    
+    <constant name="LumiCal_inner_radius" value="55.0*mm"/>
+    <constant name="LumiCal_outer_radius" value="112.0*mm- env_safety"/>
+    
+    <constant name="LumiCal_Instr_thickness" value="20*mm"/>
+    <constant name="LumiCal_Instr_inner_radius" value="LumiCal_outer_radius"/>
+    <constant name="LumiCal_Instr_outer_radius" value="LumiCal_outer_radius+LumiCal_Instr_thickness - env_safety"/>
+    
+    <constant name="LumiCal_Cool_thickness" value="9.75*mm"/>
+    <constant name="LumiCal_Cool_inner_radius" value="LumiCal_Instr_outer_radius"/>
+    <constant name="LumiCal_Cool_outer_radius" value="LumiCal_Instr_outer_radius+LumiCal_Cool_thickness"/>
+    
+    <constant name="Lcal_services_rmax" value="LumiCal_outer_radius+30*mm"/>
+    <constant name="Lcal_offset_phi" value=" 0."/>
+    <!--preliminary LumiCal shielding-->
+    <!--back shielding-->
+    <constant name="LumiCal_Shield_inner_radius" value="LumiCal_inner_radius"/>
+    <constant name="LumiCal_Shield_outer_radius" value="LumiCal_outer_radius+LumiCal_Instr_thickness+LumiCal_Cool_thickness"/>
+    <constant name="LumiCal_shield_dz" value="1.75*mm"/> 
+    <!--nose-->
+    <constant name="LumiCal_NoseShield_inner_radius" value="LumiCal_inner_radius-5*mm"/>
+    <constant name="LumiCal_NoseShield_outer_radius" value="LumiCal_inner_radius+10*mm"/>
+    <constant name="LumiCal_nose_shield_dz" value="12*mm"/>
+    
+    <constant name="BeamCal_inner_radius" value="32*mm"/>
+    <constant name="BeamCal_outer_radius" value="150*mm"/>
+    <constant name="BeamCal_min_z" value="3181*mm"/>
+    <constant name="BeamCal_max_z" value="3441*mm"/>
+    <constant name="BeamCal_dz" value="(BeamCal_max_z-BeamCal_min_z)/2.0"/>
+    
+    <constant name="Kicker_inner_radius" value="4*mm"/>
+    <constant name="Kicker_outer_radius" value="25*mm"/>
+    <constant name="Kicker_min_z" value="3480*mm"/>
+    <constant name="Kicker_max_z" value="3780*mm"/>
+    
+    <constant name="BPM_inner_radius" value="36*mm"/>
+    <constant name="BPM_outer_radius" value="55*mm"/>
+    <constant name="BPM_min_z" value="3790*mm"/>
+    <constant name="BPM_max_z" value="3880*mm"/>        
+
+    <constant name="QD0_min_z" value="2000*mm"/>
+    <constant name="QD0_max_z" value="5200*mm"/>
+    <constant name="QD0Coil_outer_radius" value="30*mm"/>
+    <constant name="CollimatorInFrontOfQD0_dz" value="20*cm"/>   
+    <constant name="CollimatorInFrontOfQD0_radius" value="10*mm"/>
+    <constant name="CollimatorInFrontOfQD0_dr" value="16*mm"/>
+
+    <!-- end MDI -->
+
     <!-- Mike Sullivan's Synch Rad mask -->
     <constant name="MiddleOfSRMask_z" value="2.1*m" />
     <constant name="SynchRadMaskSize" value="5*mm" /> <!-- mask tip is at 10 mm from the beamline -->
     <constant name="mask_epsilon" value="0.001*mm" />    
     
-    <constant name="size_x" value="60*mm"/>       
-    <constant name="size_y" value="12*mm"/>         
-    <constant name="size_z" value="50*mm"/>   
-    
-    <constant name="env_safety" value="0.1*mm"/>
 
     <!-- Vertex detector as in the engineering design (INFN Pisa) Changing the values here generally is not enough to resize the detector, except for the first layer radius. Contact in case of questions or desired adaptations: Armin Ilg -->
     <constant name="VertexClearanceTheta"   value="0.1035*rad"/>  <!-- Clearance of vertex detector in mrad from IP. !!! Too high currently, lumical acceptance is 107 mrad so consider 110 mrad as limit -> Need to adapt vertex disks!!! -->
@@ -188,61 +244,6 @@
     <constant name="MuonTaggerEndcap_min_z" value="5550*mm"/>
     <constant name="MuonTaggerEndcap_max_z" value="6000*mm"/>
    
-    <!-- MDI -->
-    <constant name="CompSol_min_z" value="1230*mm"/>
-
-    <constant name="LumiCal_max_z" value="1186.5*mm" />
-    <constant name="LumiCal_min_z" value="1074*mm"/>
-    
-    <constant name="LumiCal_dz" value="(LumiCal_max_z-LumiCal_min_z)/2.0"/>
-    
-    <constant name="LumiCal_inner_radius" value="55.0*mm"/>
-    <constant name="LumiCal_outer_radius" value="112.0*mm- env_safety"/>
-    
-    <constant name="LumiCal_Instr_thickness" value="20*mm"/>
-    <constant name="LumiCal_Instr_inner_radius" value="LumiCal_outer_radius"/>
-    <constant name="LumiCal_Instr_outer_radius" value="LumiCal_outer_radius+LumiCal_Instr_thickness - env_safety"/>
-    
-    <constant name="LumiCal_Cool_thickness" value="9.75*mm"/>
-    <constant name="LumiCal_Cool_inner_radius" value="LumiCal_Instr_outer_radius"/>
-    <constant name="LumiCal_Cool_outer_radius" value="LumiCal_Instr_outer_radius+LumiCal_Cool_thickness"/>
-    
-    <constant name="Lcal_services_rmax" value="LumiCal_outer_radius+30*mm"/>
-    <constant name="Lcal_offset_phi" value=" 0."/>
-    <!--preliminary LumiCal shielding-->
-    <!--back shielding-->
-    <constant name="LumiCal_Shield_inner_radius" value="LumiCal_inner_radius"/>
-    <constant name="LumiCal_Shield_outer_radius" value="LumiCal_outer_radius+LumiCal_Instr_thickness+LumiCal_Cool_thickness"/>
-    <constant name="LumiCal_shield_dz" value="1.75*mm"/> 
-    <!--nose-->
-    <constant name="LumiCal_NoseShield_inner_radius" value="LumiCal_inner_radius-5*mm"/>
-    <constant name="LumiCal_NoseShield_outer_radius" value="LumiCal_inner_radius+10*mm"/>
-    <constant name="LumiCal_nose_shield_dz" value="12*mm"/>
-    
-    <constant name="BeamCal_inner_radius" value="32*mm"/>
-    <constant name="BeamCal_outer_radius" value="150*mm"/>
-    <constant name="BeamCal_min_z" value="3181*mm"/>
-    <constant name="BeamCal_max_z" value="3441*mm"/>
-    <constant name="BeamCal_dz" value="(BeamCal_max_z-BeamCal_min_z)/2.0"/>
-    
-    <constant name="Kicker_inner_radius" value="4*mm"/>
-    <constant name="Kicker_outer_radius" value="25*mm"/>
-    <constant name="Kicker_min_z" value="3480*mm"/>
-    <constant name="Kicker_max_z" value="3780*mm"/>
-    
-    <constant name="BPM_inner_radius" value="36*mm"/>
-    <constant name="BPM_outer_radius" value="55*mm"/>
-    <constant name="BPM_min_z" value="3790*mm"/>
-    <constant name="BPM_max_z" value="3880*mm"/>        
-
-    <constant name="QD0_min_z" value="2000*mm"/>
-    <constant name="QD0_max_z" value="5200*mm"/>
-    <constant name="QD0Coil_outer_radius" value="30*mm"/>
-    <constant name="CollimatorInFrontOfQD0_dz" value="20*cm"/>   
-    <constant name="CollimatorInFrontOfQD0_radius" value="10*mm"/>
-    <constant name="CollimatorInFrontOfQD0_dr" value="16*mm"/>
-
-    <!-- end MDI -->
 
     <!-- these constants are used to define the full tracking volume in reconstruction (e.g. pandora) -->
     <!-- modified to include also the wrapper region -->
