@@ -2,13 +2,13 @@
    o1_v03 : IDEA/ALLEGRO vertex detector described in FCC Feasibility Study Final Report (2025). An ultra-light inner vertex detector design with four layers is included as well, enabled by setting "nInnerVertexLayers" to 4, disabling the layers below "Vertex inner barrel" and instead enabling the ultra-light layers below "Ultra-light inner vertex"
    o1_v04 : Vertex disks have the better measurement direction now in phi (geometry unchanged). Reduced sensitive thickness for ultra-light curved vertex. Removed 'auxiliary pads' in the ultra-light curved vertex to increase the area that is sensitive by about 2.5% (see ALICE IT3 TDR). Ultra-light curved vertex detector sensors are now approximated by trapezoidal volumes, enabling the use of conformal tracking that currently requires non-bent surfaces.
             Refactored xml to such that each sub-component (inner barrel, outer barrel, disks, Kapton layer on beampipe, etc.) is a standalone xml file to make it easier in the future to mix and match e.g. different inner detector designs.
+   o2_v01:  For ALLEGRO vertex detector. FCC-SEED barrel as default for inner vertex, outer vertex from IDEA, and new vertex disks (not the IDEA ones anymore)
 -->
 
 <lccdd>
     <!--
-        Complete, detailed vertex detector: Started with CLD vertex detector design from FCCDetectors, but adapted to describe IDEA engineered vertex detector design and extended functionality of detector builders
-        Niloufar Alipour Tehrani (adapting original CLD version), Armin Ilg (adapting and extending to IDEA)
-        A Vertex Detector for the FCC-ee IDEA detector concept, based on the engineered design by Fabrizio Palla and Filippo Bosi (INFN Pisa), implemented in DD4hep by Armin Ilg (UZH)
+        Armin Ilg: Development for IDEA originally, adaption to ALLEGRO. Development of new vertex disks.
+        Theresa Heinz: Development of new vertex disks.
     -->
 
     <comment>Vertex inner barrel </comment>
@@ -73,7 +73,7 @@
     <!-- <include ref="../../../IDEA/compact/IDEA_o1_v04/VertexDisks_o1_v04.xml"/> -->
 
     <comment> Option 2: ALLEGRO vertex disks using OCTOPUS </comment>
-    <include ref="../../../ALLEGRO/compact/ALLEGRO_o1_v05/VertexDisks_o1_v05.xml"/>
+    <include ref="../../../ALLEGRO/compact/ALLEGRO_o1_v05/VertexDisks_o2_v01.xml"/>
 
     <readouts> <comment>  Definition of the readout segmentation/definition </comment>
         <readout name="VertexBarrelCollection"> 

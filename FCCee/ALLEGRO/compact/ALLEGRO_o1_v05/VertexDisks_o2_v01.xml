@@ -1,5 +1,6 @@
 <lccdd>
     <comment> ALLEGRO vertex disks using OCTOPUS sensor </comment>
+    <comment> Developed by Armin Ilg and Theresa Heinz </comment>
 
     <define> <comment> OCTOPUS sensor properties </comment>
         <constant name="VTXD_sens_rphi_sensitive" value="30.*mm"/> <comment>Chip length in r-phi: Sensitive</comment>
