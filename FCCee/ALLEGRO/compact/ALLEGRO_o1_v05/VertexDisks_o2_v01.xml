@@ -46,9 +46,9 @@
         <constant name="VTXD_dz2" value="0.0*mm"/>
         <constant name="VTXD_dz3" value="0.0*mm"/>
 
-        <constant name="VTXD_rmin1" value="CentralBeamPipe_rmax+BeamPipeWidth+(ConeBeamPipe_Rmax+BeamPipeWidthFirstCone-CentralBeamPipe_rmax-BeamPipeWidth)*(VTXD_z1-CentralBeamPipe_zmax)/SeparatedBeamPipe_z"/>
-        <constant name="VTXD_rmin2" value="140.0/2.0*mm"/>
-        <constant name="VTXD_rmin3" value="210.0/2.0*mm"/>
+        <constant name="VTXD_rmin1" value="CentralBeamPipe_rmax+BeamPipeWidth+(ConeBeamPipe_Rmax-CentralBeamPipe_rmax-BeamPipeWidth)*(VTXD_z1-CentralBeamPipe_zmax)/SeparatedBeamPipe_z"/>
+        <constant name="VTXD_rmin2" value="CentralBeamPipe_rmax+BeamPipeWidth+(ConeBeamPipe_Rmax+SideFillerShieldWidth-CentralBeamPipe_rmax-BeamPipeWidth)*(VTXD_z2-CentralBeamPipe_zmax)/SeparatedBeamPipe_z"/> <comment> High-z disks are further constrained in rmin by tantal shield thickness (SideFillerShieldWidth for intermediate disks, BeamPipeTantalShieldWidth for last disk) </comment>
+        <constant name="VTXD_rmin3" value="CentralBeamPipe_rmax + BeamPipeWidthFirstCone + (LumiCal_max_z + 4.9*mm - CentralBeamPipe_zmax) * BeamPipeConeHalfAngle + 0.1*mm + BeamPipeTantalShieldWidth"/> <comment> As in shape-based beam pipe, rmax of 'BeamPipeShield_noRot'
 
         <constant name="VTXD_rmax1" value="VTXD_rmin1+2.5*cm"/>
         <constant name="VTXD_rmax2" value="VTXD_r_max"/>

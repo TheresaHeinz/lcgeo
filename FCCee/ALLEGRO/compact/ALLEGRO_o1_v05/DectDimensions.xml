@@ -153,8 +153,8 @@
 
     <constant name="VTXD_z_min" value="279.06*mm"/>               <!-- Start of VTX disks in z -->
     <constant name="VTXD_z_min_total" value="VTXD_z_min-1.5*cm"/> <!-- Outermost edge of VTX disks in z -->
-    <constant name="VTXD_z_max" value="918.641*mm"/>              <!-- Outermost VTX disk in z -->
-    <constant name="VTXD_z_max_total" value="VTXD_z_max+4.5*cm"/> <!-- Outermost edge of VTX disk in z -->
+    <constant name="VTXD_z_max" value="LumiCal_min_z-3.0*cm"/>              <!-- Outermost VTX disk in z -->
+    <constant name="VTXD_z_max_total" value="VTXD_z_max+3.0*cm"/> <!-- Outermost edge of VTX disk in z -->
     <constant name="VTXD_r_min" value="34.5*mm"/>                 <!-- Start of VTX disks in r -->
     <constant name="VTXD_r_max" value="315.0*mm"/>                <!-- Start of VTX disks in r -->
 
