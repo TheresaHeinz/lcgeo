@@ -9,7 +9,7 @@
         <constant name="VTXD_sens_r_sensitive" value="20.*mm"/> <comment>Chip length in r: Sensitive</comment>
         <constant name="VTXD_sens_r_periphery" value="2.*mm"/> <comment>Chip length in r: Periphery</comment>
         <constant name="VTXD_sens_r" value="VTXD_sens_r_sensitive+VTXD_sens_r_periphery"/> <comment>Chip length in r: Total</comment>
-        <constant name="VTXD_sens_r_sens_spacing" value="0.2*mm"/> <comment>Distance between individual readout chips in r</comment>
+        <constant name="VTXD_sens_r_sens_spacing" value="-1.5*mm"/> <comment>Distance between individual readout chips in r. Negative to allow for overlaps and thus full hermeticity</comment>
         <constant name="VTXD_sens_rphi_sens_spacing" value="0.2*mm"/> <comment>Distance between individual readout chips in r-phi</comment>
 
         <constant name="VTXD_insensitive_thickness_below"  value="5e-03*mm"/> <comment> Assume 5 microns thick metal interconnect </comment>
@@ -38,27 +38,23 @@
     </define>
 
     <define> <comment> Vertex disks (VTXD) layout parameters </comment>
-        <constant name="VTXD_z1" value="125*mm"/> <comment> VTXIB_SEED_half_length1 + 5 mm </comment>
-        <constant name="VTXD_z2" value="VTXD_z1+(VTXD_z_max-VTXD_z1)/2."/>
-        <constant name="VTXD_z3" value="VTXD_z_max"/>
-
-        <constant name="VTXD_dz1" value="2.0*mm"/> 
-        <constant name="VTXD_dz2" value="0.0*mm"/>
-        <constant name="VTXD_dz3" value="0.0*mm"/>
+        <constant name="VTXD_z1" value="140*mm"/> <comment> Right after central beam pipe cooling manifold </comment>
+        <constant name="VTXD_z2" value="VTXD_z1+30*mm"/> <comment> Complements disk 1, have full coverage together. This assembly should allow for enough room for services to pass out of inner barrel layers </comment>
+        <constant name="VTXD_z3" value="VTXD_z1+(VTXD_z_max-VTXD_z1)/2."/>
+        <constant name="VTXD_z4" value="VTXD_z_max"/>
 
         <constant name="VTXD_rmin1" value="CentralBeamPipe_rmax+BeamPipeWidth+(ConeBeamPipe_Rmax-CentralBeamPipe_rmax-BeamPipeWidth)*(VTXD_z1-CentralBeamPipe_zmax)/SeparatedBeamPipe_z"/>
-        <constant name="VTXD_rmin2" value="CentralBeamPipe_rmax+BeamPipeWidth+(ConeBeamPipe_Rmax+SideFillerShieldWidth-CentralBeamPipe_rmax-BeamPipeWidth)*(VTXD_z2-CentralBeamPipe_zmax)/SeparatedBeamPipe_z"/> <comment> High-z disks are further constrained in rmin by tantal shield thickness (SideFillerShieldWidth for intermediate disks, BeamPipeTantalShieldWidth for last disk) </comment>
-        <constant name="VTXD_rmin3" value="CentralBeamPipe_rmax + BeamPipeWidthFirstCone + (LumiCal_max_z + 4.9*mm - CentralBeamPipe_zmax) * BeamPipeConeHalfAngle + 0.1*mm + BeamPipeTantalShieldWidth"/> <comment> As in shape-based beam pipe, rmax of 'BeamPipeShield_noRot'
+        <constant name="VTXD_rmin2" value="VTXD_rmin1+0.8*VTXD_sens_r_sensitive"/> <comment> *0.8 to have some overlap with the first disk </comment>
+        <constant name="VTXD_rmin3" value="CentralBeamPipe_rmax+BeamPipeWidth+(ConeBeamPipe_Rmax+SideFillerShieldWidth-CentralBeamPipe_rmax-BeamPipeWidth)*(VTXD_z3-CentralBeamPipe_zmax)/SeparatedBeamPipe_z"/> <comment> High-z disks are further constrained in rmin by tantal shield thickness (SideFillerShieldWidth for intermediate disks, BeamPipeTantalShieldWidth for last disk) </comment>
+        <constant name="VTXD_rmin4" value="CentralBeamPipe_rmax + BeamPipeWidthFirstCone + (LumiCal_max_z + 4.9*mm - CentralBeamPipe_zmax) * BeamPipeConeHalfAngle + 0.1*mm + BeamPipeTantalShieldWidth"/> <comment> As in shape-based beam pipe, rmax of 'BeamPipeShield_noRot' </comment>
 
-        <constant name="VTXD_rmax1" value="VTXD_rmin1+2.5*cm"/>
-        <constant name="VTXD_rmax2" value="VTXD_r_max"/>
-        <constant name="VTXD_rmax3" value="VTXD_r_max"/>
+        <constant name="VTXD_rmax1" value="VTXD_rmin1+VTXD_sens_r*1.2"/> <comment> First disk just consists of one ring of sensors </comment>
+        <constant name="VTXD_rmax2" value="VTXOB_r_min_layer-2.0*cm"/> <comment> Second disk extends up to the first outer barrel layer but leaving some space for vertex inner barrel services to escape </comment>
+        <constant name="VTXD_rmax3" value="VTXD_r_max"/> <comment> Other rings go all the way out in r until before the outer barrel </comment>
+        <constant name="VTXD_rmax4" value="VTXD_r_max"/>
 
         <constant name="VTXD_phi1A" value="0.0*rad"/>
         <constant name="VTXD_phi1B" value="pi/4.0*rad"/> <comment> face B of first disk is offset by 45 degrees </comment>
-        <constant name="VTXD_zoffset_faceB1" value="32.621*mm"/> <comment> face B has different position in z than face A </comment>
-        <constant name="VTXD_zoffset_faceB2" value="15.121*mm"/> <comment> face B has different position in z than face A </comment>
-        <constant name="VTXD_zoffset_faceB3" value="15.871*mm"/> <comment> face B has different position in z than face A </comment>
 
         <constant name="VTXD_stave_dz" value="5.0*mm"/> <comment> Distance between front and back of stave (inner empty space) </comment>
         <constant name="VTXDModOverlap" value="-13.0*mm"/>
@@ -71,44 +67,68 @@
         <constant name="VTXD_terminal_thickness"    value="5.84*mm"/> 
 
         <comment> Properties of VTXD global disk supports </comment>
-        <constant name="VTXD_support_thickness_disk1" value="3.3*mm"/>  <comment> Area of 1307*cm^2, with a thickness of 6 mm -> 784.2 cm^3. Use proxy volume with reduced thickness according to (VTXD_rmax1^2*pi-VTXD_rmin1^2*pi)*thickness =  784.2 cm^3 (VTXD_rmax1 = 27.5 cm), so 784/pi/(27.5^2-3.56^2) ~ 3.3 mm. Disk support is sandwich of 5% carbonFibre, 90% Rohacell and 5% carbonFibre </comment>
-        <constant name="VTXD_support_thickness_disk2" value="2.56*mm"/> <comment> Area of 1331*cm^2, with a thickness of 6 mm -> 798.6 cm^3. Use proxy volume with reduced thickness according to (VTXD_rmax3^2*pi-VTXD_rmin2^2*pi)*thickness =  798.6 cm^3 (VTXD_rmax2 = 32.25 cm), so 798.6/pi/(32.25^2-7^2) ~ 2.56 mm. Disk support is sandwich of 5% carbonFibre, 90% Rohacell and 5% carbonFibre </comment>
-        <constant name="VTXD_support_thickness_disk3" value="2.51*mm"/> <comment> Area of 1220*cm^2, with a thickness of 6 mm -> 732 cm^3. Use proxy volume with reduced thickness according to (VTXD_rmax3^2*pi-VTXD_rmin3^2*pi)*thickness =  732 cm^3 (VTXD_rmax3 = 32.25 cm), so 732/pi/(32.5^2-10.5^2) ~ 2.51 mm. Disk support is sandwich of 5% carbonFibre, 90% Rohacell and 5% carbonFibre </comment>
-        <constant name="VTXD_disk1_z" value="VTXD_z1+VTXD_zoffset_faceB1/2."/> <comment> Position of support disk is in between the two faces of the corresponding stave. </comment>
-        <constant name="VTXD_disk2_z" value="VTXD_z2+VTXD_zoffset_faceB2/2."/> <comment> Position of support disk is in between the two faces of the corresponding stave. </comment>
-        <constant name="VTXD_disk3_z" value="VTXD_z3+VTXD_zoffset_faceB3/2."/> <comment> Position of support disk is in between the two faces of the corresponding stave. </comment>
-        <constant name="VTXD_disk1_rmin" value="VTXD_rmin1+2.0*mm"/> <comment> Adding 2 mm so that disk support is not clashing with vertex envelope (related to fix on VTXD_disk1_z) </comment>
-        <constant name="VTXD_disk2_rmin" value="VTXD_rmin2"/>
-        <constant name="VTXD_disk3_rmin" value="VTXD_rmin3"/>
+        <constant name="VTXD_support_thickness_disk" value="2.5*mm"/> <comment> Simple assumption so far </comment>
+        <constant name="VTXD_disk1_z" value="VTXD_z1+VTXD_sensor_thickness"/> <comment> Position of support disk is in between the two faces of the corresponding stave. </comment>
+        <constant name="VTXD_disk2_z" value="VTXD_z2+2.*VTXD_sensor_thickness"/> <comment> Position of support disk is in between the two faces of the corresponding stave. </comment>
+        <constant name="VTXD_disk3_z" value="VTXD_z3+2.*VTXD_sensor_thickness"/> <comment> Position of support disk is in between the two faces of the corresponding stave. </comment>
+        <constant name="VTXD_disk4_z" value="VTXD_z4+2.*VTXD_sensor_thickness"/> <comment> Position of support disk is in between the two faces of the corresponding stave. </comment>
+
+        <constant name="VTXD_zoffset" value="VTXD_sensor_thickness+VTXD_support_thickness_disk"/>
+
+        <constant name="VTXD_dz1" value="VTXD_sensor_thickness+VTXD_support_thickness_disk"/>
+        <constant name="VTXD_dz2" value="VTXD_sensor_thickness"/>
+        <constant name="VTXD_dz3" value="VTXD_sensor_thickness"/>
+        <constant name="VTXD_dz4" value="VTXD_sensor_thickness"/>
     </define>
 
     <define> <comment> Number of modules for each ring for each disk </comment>
         <constant name="VTXD_disk_ring_pitch" value="VTXD_sens_r+VTXD_sens_r_sens_spacing"/>
         <constant name="VTXD_moduleOverlapFactor" value="1.05"/> <comment> Factor to increase the number of modules per ring for full hermeticity </comment>
         
-        <constant name="VTXD_disk1_ring1_nModules" value="ceil(2.*pi*(VTXD_disk1_rmin+VTXD_sens_r/2.+0.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk1_ring1_nModules" value="ceil(2.*pi*(VTXD_rmin1+VTXD_sens_r+0.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/> <comment> Only one ring for first disk </comment>
 
-        <constant name="VTXD_disk2_ring1_nModules" value="ceil(2.*pi*(VTXD_disk2_rmin+VTXD_sens_r/2.+0.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk2_ring2_nModules" value="ceil(2.*pi*(VTXD_disk2_rmin+VTXD_sens_r/2.+1.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk2_ring3_nModules" value="ceil(2.*pi*(VTXD_disk2_rmin+VTXD_sens_r/2.+2.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk2_ring4_nModules" value="ceil(2.*pi*(VTXD_disk2_rmin+VTXD_sens_r/2.+3.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk2_ring5_nModules" value="ceil(2.*pi*(VTXD_disk2_rmin+VTXD_sens_r/2.+4.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk2_ring6_nModules" value="ceil(2.*pi*(VTXD_disk2_rmin+VTXD_sens_r/2.+5.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk2_ring7_nModules" value="ceil(2.*pi*(VTXD_disk2_rmin+VTXD_sens_r/2.+6.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk2_ring8_nModules" value="ceil(2.*pi*(VTXD_disk2_rmin+VTXD_sens_r/2.+7.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk2_ring9_nModules" value="ceil(2.*pi*(VTXD_disk2_rmin+VTXD_sens_r/2.+8.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk2_ring10_nModules" value="ceil(2.*pi*(VTXD_disk2_rmin+VTXD_sens_r/2.+9.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk2_ring11_nModules" value="ceil(2.*pi*(VTXD_disk2_rmin+VTXD_sens_r/2.+10.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk2_ring1_nModules" value="ceil(2.*pi*(VTXD_rmin2+VTXD_sens_r+0.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk2_ring2_nModules" value="ceil(2.*pi*(VTXD_rmin2+VTXD_sens_r+1.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk2_ring3_nModules" value="ceil(2.*pi*(VTXD_rmin2+VTXD_sens_r+2.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk2_ring4_nModules" value="ceil(2.*pi*(VTXD_rmin2+VTXD_sens_r+3.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk2_ring5_nModules" value="ceil(2.*pi*(VTXD_rmin2+VTXD_sens_r+4.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk2_ring6_nModules" value="ceil(2.*pi*(VTXD_rmin2+VTXD_sens_r+5.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk2_ring7_nModules" value="ceil(2.*pi*(VTXD_rmin2+VTXD_sens_r+6.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk2_ring8_nModules" value="ceil(2.*pi*(VTXD_rmin2+VTXD_sens_r+7.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk2_ring9_nModules" value="ceil(2.*pi*(VTXD_rmin2+VTXD_sens_r+8.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
 
-        <constant name="VTXD_disk3_ring1_nModules" value="ceil(2.*pi*(VTXD_disk3_rmin+VTXD_sens_r/2.+0.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk3_ring2_nModules" value="ceil(2.*pi*(VTXD_disk3_rmin+VTXD_sens_r/2.+1.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk3_ring3_nModules" value="ceil(2.*pi*(VTXD_disk3_rmin+VTXD_sens_r/2.+2.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk3_ring4_nModules" value="ceil(2.*pi*(VTXD_disk3_rmin+VTXD_sens_r/2.+3.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk3_ring5_nModules" value="ceil(2.*pi*(VTXD_disk3_rmin+VTXD_sens_r/2.+4.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk3_ring6_nModules" value="ceil(2.*pi*(VTXD_disk3_rmin+VTXD_sens_r/2.+5.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk3_ring7_nModules" value="ceil(2.*pi*(VTXD_disk3_rmin+VTXD_sens_r/2.+6.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk3_ring8_nModules" value="ceil(2.*pi*(VTXD_disk3_rmin+VTXD_sens_r/2.+7.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
-        <constant name="VTXD_disk3_ring9_nModules" value="ceil(2.*pi*(VTXD_disk3_rmin+VTXD_sens_r/2.+8.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+
+        <constant name="VTXD_disk3_ring1_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+0.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk3_ring2_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+1.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk3_ring3_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+2.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk3_ring4_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+3.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk3_ring5_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+4.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk3_ring6_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+5.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk3_ring7_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+6.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk3_ring8_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+7.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk3_ring9_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+8.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk3_ring10_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+9.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk3_ring11_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+10.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk3_ring12_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+11.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk3_ring13_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+12.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk3_ring14_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+13.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk3_ring15_nModules" value="ceil(2.*pi*(VTXD_rmin3+VTXD_sens_r+14.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+
+        <constant name="VTXD_disk4_ring1_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+0.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk4_ring2_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+1.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk4_ring3_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+2.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk4_ring4_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+3.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk4_ring5_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+4.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk4_ring6_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+5.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk4_ring7_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+6.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk4_ring8_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+7.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk4_ring9_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+8.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk4_ring10_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+9.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk4_ring11_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+10.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk4_ring12_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+11.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk4_ring13_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+12.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk4_ring14_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+13.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
+        <constant name="VTXD_disk4_ring15_nModules" value="ceil(2.*pi*(VTXD_rmin4+VTXD_sens_r+14.*VTXD_disk_ring_pitch)/VTXD_sens_rphi_sensitive * VTXD_moduleOverlapFactor)"/>
     </define>
 
     <detectors>
@@ -172,64 +192,65 @@
             </module>
 
             <comment> Here we construct the disks, all disks use the same base stave (VTXDModule) with different numbers of modules and other properties </comment>
-            <layer id="0" z="VTXD_z1" dz="VTXD_dz1" rmin="VTXD_rmin1" rmax="VTXD_rmax1+0.3*cm">
-                <comment> Disk 1 Face A </comment>
-                <stave nphi="VTXD_disk1_ring1_nModules" nmodules="1" z_offset="0." step="0." r="0.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-
-                <comment> Disk 1 Face B </comment>
-                <stave nphi="VTXD_disk1_ring1_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB1" step="0." r="0.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
+            <layer id="0" z="VTXD_z1" dz="VTXD_dz1" rmin="VTXD_rmin1" rmax="VTXD_rmax1" motherVolThicknes="2.*VTXD_sensor_thickness+VTXD_support_thickness_disk">
+                <comment> Since the first disk has only one ring, only one disk face (with modules staggered in z going along phi) has to be defined </comment>
+                <stave nphi="VTXD_disk1_ring1_nModules" nmodules="1" z_offset="0." step="0." r="0.*VTXD_disk_ring_pitch" module="VTXDModule"/>
             </layer>
 
-            <layer id="1" z="VTXD_z2" dz="VTXD_dz2" rmin="VTXD_rmin2" rmax="VTXD_rmax2+0.3*cm">
+            <layer id="1" z="VTXD_z2" rmin="VTXD_rmin2" rmax="VTXD_rmax2" dz="VTXD_dz2">
                 <comment> Disk 2 Face A </comment>
-                <stave nphi="VTXD_disk2_ring1_nModules" nmodules="1" z_offset="0" step="0." r="0.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring2_nModules" nmodules="1" z_offset="0" step="0." r="1.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring3_nModules" nmodules="1" z_offset="0" step="0." r="2.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring4_nModules" nmodules="1" z_offset="0" step="0." r="3.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring5_nModules" nmodules="1" z_offset="0" step="0." r="4.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring6_nModules" nmodules="1" z_offset="0" step="0." r="5.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring7_nModules" nmodules="1" z_offset="0" step="0." r="6.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring8_nModules" nmodules="1" z_offset="0" step="0." r="7.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring9_nModules" nmodules="1" z_offset="0" step="0." r="8.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring10_nModules" nmodules="1" z_offset="0" step="0." r="9.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring11_nModules" nmodules="1" z_offset="0" step="0." r="10.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-            
+                <stave nphi="VTXD_disk2_ring1_nModules" nmodules="1" z_offset="0." step="0." r="0.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin2+0.*VTXD_disk_ring_pitch > VTXD_rmax2"/>
+                <stave nphi="VTXD_disk2_ring3_nModules" nmodules="1" z_offset="0." step="0." r="2.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin2+2.*VTXD_disk_ring_pitch > VTXD_rmax2"/>
+                <stave nphi="VTXD_disk2_ring5_nModules" nmodules="1" z_offset="0." step="0." r="4.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin2+4.*VTXD_disk_ring_pitch > VTXD_rmax2"/>
+                <stave nphi="VTXD_disk2_ring7_nModules" nmodules="1" z_offset="0." step="0." r="6.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin2+6.*VTXD_disk_ring_pitch > VTXD_rmax2"/>
+
                 <comment> Disk 2 Face B </comment>
-                <stave nphi="VTXD_disk2_ring1_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB2" step="0." r="0.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring2_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB2" step="0." r="1.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring3_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB2" step="0." r="2.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring4_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB2" step="0." r="3.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring5_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB2" step="0." r="4.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring6_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB2" step="0." r="5.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring7_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB2" step="0." r="6.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring8_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB2" step="0." r="7.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring9_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB2" step="0." r="8.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring10_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB2" step="0." r="9.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk2_ring11_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB2" step="0." r="10.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
+                <stave nphi="VTXD_disk2_ring2_nModules" nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="1.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin2+1.*VTXD_disk_ring_pitch > VTXD_rmax2"/>
+                <stave nphi="VTXD_disk2_ring4_nModules" nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="3.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin2+3.*VTXD_disk_ring_pitch > VTXD_rmax2"/>
+                <stave nphi="VTXD_disk2_ring6_nModules" nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="5.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin2+5.*VTXD_disk_ring_pitch > VTXD_rmax2"/>
+                <stave nphi="VTXD_disk2_ring8_nModules" nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="7.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin2+7.*VTXD_disk_ring_pitch > VTXD_rmax2"/>
             </layer>
 
             <layer id="2" z="VTXD_z3" dz="VTXD_dz3" rmin="VTXD_rmin3" rmax="VTXD_rmax3+0.3*cm">
+                <comment> Disk 2 Face A </comment>
+                <stave nphi="VTXD_disk3_ring1_nModules"  nmodules="1" z_offset="0." step="0." r="0.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin3+0.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+                <stave nphi="VTXD_disk3_ring3_nModules"  nmodules="1" z_offset="0." step="0." r="2.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin3+2.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+                <stave nphi="VTXD_disk3_ring5_nModules"  nmodules="1" z_offset="0." step="0." r="4.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin3+4.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+                <stave nphi="VTXD_disk3_ring7_nModules"  nmodules="1" z_offset="0." step="0." r="6.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin3+6.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+                <stave nphi="VTXD_disk3_ring9_nModules"  nmodules="1" z_offset="0." step="0." r="8.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin3+8.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+                <stave nphi="VTXD_disk3_ring11_nModules" nmodules="1" z_offset="0." step="0." r="10.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin3+10.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+                <stave nphi="VTXD_disk3_ring13_nModules" nmodules="1" z_offset="0." step="0." r="12.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin3+12.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+                <stave nphi="VTXD_disk3_ring15_nModules" nmodules="1" z_offset="0." step="0." r="14.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin3+14.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+
+                <comment> Disk 2 Face B </comment>
+                <stave nphi="VTXD_disk3_ring2_nModules"  nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="1.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin3+1.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+                <stave nphi="VTXD_disk3_ring4_nModules"  nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="3.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin3+3.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+                <stave nphi="VTXD_disk3_ring6_nModules"  nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="5.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin3+5.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+                <stave nphi="VTXD_disk3_ring8_nModules"  nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="7.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin3+7.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+                <stave nphi="VTXD_disk3_ring10_nModules" nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="9.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin3+9.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+                <stave nphi="VTXD_disk3_ring12_nModules" nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="11.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin3+11.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+                <stave nphi="VTXD_disk3_ring14_nModules" nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="13.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin3+13.*VTXD_disk_ring_pitch > VTXD_rmax3"/>
+            </layer>
+
+            <layer id="3" z="VTXD_z4" dz="VTXD_dz4" rmin="VTXD_rmin4" rmax="VTXD_rmax4+0.3*cm">
                 <comment> Disk 3 Face A </comment>
-                <stave nphi="VTXD_disk3_ring1_nModules" nmodules="1" z_offset="0" step="0." r="0.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring2_nModules" nmodules="1" z_offset="0" step="0." r="1.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring3_nModules" nmodules="1" z_offset="0" step="0." r="2.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring4_nModules" nmodules="1" z_offset="0" step="0." r="3.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring5_nModules" nmodules="1" z_offset="0" step="0." r="4.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring6_nModules" nmodules="1" z_offset="0" step="0." r="5.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring7_nModules" nmodules="1" z_offset="0" step="0." r="6.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring8_nModules" nmodules="1" z_offset="0" step="0." r="7.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring9_nModules" nmodules="1" z_offset="0" step="0." r="8.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
+                <stave nphi="VTXD_disk4_ring1_nModules"  nmodules="1" z_offset="0." step="0." r="0.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin4+0.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
+                <stave nphi="VTXD_disk4_ring3_nModules"  nmodules="1" z_offset="0." step="0." r="2.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin4+2.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
+                <stave nphi="VTXD_disk4_ring5_nModules"  nmodules="1" z_offset="0." step="0." r="4.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin4+4.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
+                <stave nphi="VTXD_disk4_ring7_nModules"  nmodules="1" z_offset="0." step="0." r="6.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin4+6.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
+                <stave nphi="VTXD_disk4_ring9_nModules"  nmodules="1" z_offset="0." step="0." r="8.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin4+8.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
+                <stave nphi="VTXD_disk4_ring11_nModules" nmodules="1" z_offset="0." step="0." r="10.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin4+10.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
+                <stave nphi="VTXD_disk4_ring13_nModules" nmodules="1" z_offset="0." step="0." r="12.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin4+12.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
+                <stave nphi="VTXD_disk4_ring15_nModules" nmodules="1" z_offset="0." step="0." r="14.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule" ignore="VTXD_rmin4+14.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
 
                 <comment> Disk 3 Face B </comment>
-                <stave nphi="VTXD_disk3_ring1_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="0.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring2_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="1.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring3_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="2.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring4_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="3.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring5_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="4.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring6_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="5.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring7_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="6.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring8_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="7.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
-                <stave nphi="VTXD_disk3_ring9_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="8.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
+                <stave nphi="VTXD_disk4_ring2_nModules"  nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="1.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin4+1.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
+                <stave nphi="VTXD_disk4_ring4_nModules"  nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="3.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin4+3.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
+                <stave nphi="VTXD_disk4_ring6_nModules"  nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="5.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin4+5.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
+                <stave nphi="VTXD_disk4_ring8_nModules"  nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="7.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin4+7.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
+                <stave nphi="VTXD_disk4_ring10_nModules" nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="9.*VTXD_disk_ring_pitch"  phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin4+9.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
+                <stave nphi="VTXD_disk4_ring12_nModules" nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="11.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin4+11.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
+                <stave nphi="VTXD_disk4_ring14_nModules" nmodules="1" z_offset="VTXD_dz2+VTXD_support_thickness_disk" step="0." r="13.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule" ignore="VTXD_rmin4+13.*VTXD_disk_ring_pitch > VTXD_rmax4"/>
             </layer>
         </detector>
 
@@ -239,22 +260,28 @@
             <envelope vis="VXDVis">
                 <shape type="Assembly"/>
             </envelope>
-            <layer id="0" inner_r="VTXD_disk1_rmin" inner_z="VTXD_disk1_z" outer_r="VTXD_rmax1" vis="SiVertexCableVis">
-                <slice material="CarbonFiberVtx" thickness="0.05*VTXD_support_thickness_disk1"/>
-                <slice material="RohacellVtx"    thickness="0.90*VTXD_support_thickness_disk1"/>
-                <slice material="CarbonFiberVtx" thickness="0.05*VTXD_support_thickness_disk1"/>
+            <layer id="0" inner_r="VTXD_rmin1" inner_z="VTXD_disk1_z" outer_r="VTXD_rmax1" vis="SiVertexCableVis">
+                <slice material="CarbonFiberVtx" thickness="0.05*VTXD_support_thickness_disk"/>
+                <slice material="RohacellVtx"    thickness="0.90*VTXD_support_thickness_disk"/>
+                <slice material="CarbonFiberVtx" thickness="0.05*VTXD_support_thickness_disk"/>
             </layer>
 
-            <layer id="1" inner_r="VTXD_disk2_rmin" inner_z="VTXD_disk2_z" outer_r="VTXD_rmax2" vis="SiVertexCableVis">
-                <slice material="CarbonFiberVtx" thickness="0.05*VTXD_support_thickness_disk2"/>
-                <slice material="RohacellVtx"    thickness="0.90*VTXD_support_thickness_disk2"/>
-                <slice material="CarbonFiberVtx" thickness="0.05*VTXD_support_thickness_disk2"/>
+            <layer id="1" inner_r="VTXD_rmin2" inner_z="VTXD_disk2_z" outer_r="VTXD_rmax2" vis="SiVertexCableVis">
+                <slice material="CarbonFiberVtx" thickness="0.05*VTXD_support_thickness_disk"/>
+                <slice material="RohacellVtx"    thickness="0.90*VTXD_support_thickness_disk"/>
+                <slice material="CarbonFiberVtx" thickness="0.05*VTXD_support_thickness_disk"/>
             </layer>
 
-            <layer id="2" inner_r="VTXD_disk3_rmin" inner_z="VTXD_disk3_z" outer_r="VTXD_rmax3" vis="SiVertexCableVis">
-                <slice material="CarbonFiberVtx" thickness="0.05*VTXD_support_thickness_disk3"/>
-                <slice material="RohacellVtx"    thickness="0.90*VTXD_support_thickness_disk3"/>
-                <slice material="CarbonFiberVtx" thickness="0.05*VTXD_support_thickness_disk3"/>
+            <layer id="2" inner_r="VTXD_rmin3" inner_z="VTXD_disk3_z" outer_r="VTXD_rmax3" vis="SiVertexCableVis">
+                <slice material="CarbonFiberVtx" thickness="0.05*VTXD_support_thickness_disk"/>
+                <slice material="RohacellVtx"    thickness="0.90*VTXD_support_thickness_disk"/>
+                <slice material="CarbonFiberVtx" thickness="0.05*VTXD_support_thickness_disk"/>
+            </layer>
+
+            <layer id="3" inner_r="VTXD_rmin4" inner_z="VTXD_disk4_z" outer_r="VTXD_rmax4" vis="SiVertexCableVis">
+                <slice material="CarbonFiberVtx" thickness="0.05*VTXD_support_thickness_disk"/>
+                <slice material="RohacellVtx"    thickness="0.90*VTXD_support_thickness_disk"/>
+                <slice material="CarbonFiberVtx" thickness="0.05*VTXD_support_thickness_disk"/>
             </layer>
         </detector>
     </detectors>
